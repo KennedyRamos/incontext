@@ -52,8 +52,8 @@ export function WordList({ words, isLoading, error, onChanged }: WordListProps) 
           key={word.id}
           className="group rounded-xl border bg-card p-4 transition-colors hover:bg-accent/50"
         >
-          <div className="flex items-start justify-between gap-4">
-            <div className="min-w-0">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+            <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                 <span className="text-base font-semibold">{word.term}</span>
                 <span className="text-sm text-muted-foreground">{word.translation}</span>
@@ -74,7 +74,7 @@ export function WordList({ words, isLoading, error, onChanged }: WordListProps) 
               )}
             </div>
 
-            <div className="flex shrink-0 items-center gap-2">
+            <div className="flex shrink-0 flex-wrap items-center gap-2">
               <div className="flex items-center gap-2 opacity-100 transition-opacity md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100">
                 <WordFormDialog word={word} onSaved={onChanged} />
                 <DeleteWordButton wordId={word.id} wordTerm={word.term} onDeleted={onChanged} />
