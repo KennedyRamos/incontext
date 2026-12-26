@@ -4,26 +4,26 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
-import { useUpdateWord } from "@/hooks/use-update-word"
-import type { LearningStatus, Word } from "@/types/word"
+} from "@/components/ui/select";
+import { useUpdateWord } from "@/hooks/use-update-word";
+import type { LearningStatus, Word } from "@/types/word";
 
 const statusLabel: Record<LearningStatus, string> = {
   new: "Nova",
   learning: "Em aprendizado",
   mastered: "Dominada",
-}
+};
 
 interface WordStatusSelectProps {
-  word: Word
-  onChanged: () => void
+  word: Word;
+  onChanged: () => void;
 }
 
 export function WordStatusSelect({ word, onChanged }: WordStatusSelectProps) {
-  const { updateWord, isSubmitting } = useUpdateWord()
+  const { updateWord, isSubmitting } = useUpdateWord();
 
   async function handleChange(value: string) {
-    const status = value as LearningStatus
+    const status = value as LearningStatus;
     const result = await updateWord(word.id, {
       term: word.term,
       translation: word.translation,
@@ -31,16 +31,20 @@ export function WordStatusSelect({ word, onChanged }: WordStatusSelectProps) {
       exampleSentence: word.exampleSentence,
       status,
       tags: word.tags,
-    })
+    });
 
     if (result) {
-      onChanged()
+      onChanged();
     }
   }
 
   return (
-    <Select value={word.status} onValueChange={handleChange} disabled={isSubmitting}>
-      <SelectTrigger size="sm" className="w-[150px]">
+    <Select
+      value={word.status}
+      onValueChange={handleChange}
+      disabled={isSubmitting}
+    >
+      <SelectTrigger size="sm" className="w-37.5">
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
@@ -49,5 +53,5 @@ export function WordStatusSelect({ word, onChanged }: WordStatusSelectProps) {
         <SelectItem value="mastered">{statusLabel.mastered}</SelectItem>
       </SelectContent>
     </Select>
-  )
+  );
 }
