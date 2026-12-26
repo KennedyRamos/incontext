@@ -9,10 +9,16 @@ export class UnauthorizedError extends Error {
 }
 
 function getAuthorizedParties() {
-  return (process.env.AUTHORIZED_PARTIES ?? 'http://localhost:3000')
+  const configured = (process.env.AUTHORIZED_PARTIES ?? 'http://localhost:3000')
     .split(',')
     .map((origin) => origin.trim())
     .filter(Boolean)
+
+  const vercelUrls = [process.env.VERCEL_URL, process.env.VERCEL_BRANCH_URL]
+    .filter((host): host is string => Boolean(host))
+    .map((host) => `https://${host}`)
+
+  return [...new Set([...configured, ...vercelUrls])]
 }
 
 export async function requireUserId(req: VercelRequest): Promise<string> {
