@@ -1,6 +1,7 @@
 import { Badge } from "@/components/ui/badge"
 import { Skeleton } from "@/components/ui/skeleton"
 import { DeleteWordButton } from "@/components/delete-word-button"
+import { SpeakButton } from "@/components/speak-button"
 import { WordFormDialog } from "@/components/word-form-dialog"
 import { WordStatusSelect } from "@/components/word-status-select"
 import type { Word } from "@/types/word"
@@ -54,10 +55,16 @@ export function WordList({ words, isLoading, error, onChanged }: WordListProps) 
         >
           <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
             <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                 <span className="text-base font-semibold">{word.term}</span>
-                <span className="text-sm text-muted-foreground">{word.translation}</span>
+                <SpeakButton text={word.term} />
+                {word.pronunciation && (
+                  <span className="font-mono text-sm text-muted-foreground">
+                    {word.pronunciation}
+                  </span>
+                )}
               </div>
+              <p className="text-sm text-muted-foreground">{word.translation}</p>
               {word.exampleSentence && (
                 <p className="mt-2 border-l-2 pl-3 text-sm italic text-muted-foreground">
                   {word.exampleSentence}
