@@ -3,6 +3,7 @@ import { and, desc, eq, exists, ilike, inArray, or, sql } from 'drizzle-orm'
 import { db } from './db.js'
 import { tags, wordTags, words } from './schema.js'
 import type { CreateWordInput, ListQuery } from './validators.js'
+import { deleteOrphanTags } from './tags-repo.js'
 
 function escapeLike(value: string) {
   return value.replace(/[\\%_]/g, '\\$&')
@@ -179,6 +180,8 @@ export async function updateWord(userId: string, id: string, input: CreateWordIn
       : []),
   ])
 
+  await deleteOrphanTags(userId)
+
   return { ...updated, tags: tagNames }
 }
 
@@ -187,6 +190,10 @@ export async function deleteWord(userId: string, id: string) {
     .delete(words)
     .where(and(eq(words.id, id), eq(words.userId, userId)))
     .returning({ id: words.id })
+
+  if (deleted) {
+    await deleteOrphanTags(userId)
+  }
 
   return deleted ?? null
 }
