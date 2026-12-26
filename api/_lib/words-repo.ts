@@ -100,6 +100,7 @@ export async function createWord(userId: string, input: CreateWordInput) {
       userId,
       term: input.term,
       translation: input.translation,
+      pronunciation: input.pronunciation,
       exampleSentence: input.exampleSentence,
       status: input.status,
     })
@@ -166,6 +167,7 @@ export async function updateWord(userId: string, id: string, input: CreateWordIn
     .set({
       term: input.term,
       translation: input.translation,
+      pronunciation: input.pronunciation,
       exampleSentence: input.exampleSentence,
       status: input.status,
     })

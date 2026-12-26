@@ -12,6 +12,12 @@ const tagName = z
 export const createWordSchema = z.object({
   term: z.string().trim().min(1).max(200),
   translation: z.string().trim().min(1).max(500),
+  pronunciation: z
+    .string()
+    .trim()
+    .max(100)
+    .nullish()
+    .transform((value) => value || null),
   exampleSentence: z
     .string()
     .trim()

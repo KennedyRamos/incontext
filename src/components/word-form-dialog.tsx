@@ -77,6 +77,7 @@ function WordFormFields({ word, onClose, onSaved }: WordFormFieldsProps) {
 
   const [term, setTerm] = useState(word?.term ?? "")
   const [translation, setTranslation] = useState(word?.translation ?? "")
+  const [pronunciation, setPronunciation] = useState(word?.pronunciation ?? "")
   const [exampleSentence, setExampleSentence] = useState(word?.exampleSentence ?? "")
   const [status, setStatus] = useState<LearningStatus>(word?.status ?? "new")
   const [tagsInput, setTagsInput] = useState(word?.tags.join(", ") ?? "")
@@ -92,6 +93,7 @@ function WordFormFields({ word, onClose, onSaved }: WordFormFieldsProps) {
     const input = {
       term,
       translation,
+      pronunciation: pronunciation || null,
       exampleSentence: exampleSentence || null,
       status,
       tags,
@@ -123,6 +125,16 @@ function WordFormFields({ word, onClose, onSaved }: WordFormFieldsProps) {
             value={translation}
             onChange={(e) => setTranslation(e.target.value)}
             required
+          />
+        </div>
+
+        <div className="flex flex-col gap-2">
+          <Label htmlFor="pronunciation">Pronúncia (opcional)</Label>
+          <Input
+            id="pronunciation"
+            value={pronunciation}
+            onChange={(e) => setPronunciation(e.target.value)}
+            placeholder="/ˌserənˈdɪpɪti/"
           />
         </div>
 
