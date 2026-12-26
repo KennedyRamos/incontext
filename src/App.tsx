@@ -1,5 +1,7 @@
-import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/clerk-react"
+import { SignedIn, SignedOut, UserButton } from "@clerk/clerk-react"
 import { useCallback, useState } from "react"
+import { LoginScreen } from "@/components/login-screen"
+import { SiteFooter } from "@/components/site-footer"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { WordFilters } from "@/components/word-filters"
 import { WordFormDialog } from "@/components/word-form-dialog"
@@ -70,11 +72,12 @@ export default function App() {
         </div>
       </div>
       <SignedOut>
-        <SignInButton />
+        <LoginScreen />
       </SignedOut>
       <SignedIn>
         <Dashboard />
       </SignedIn>
+      <SiteFooter />
     </div>
   )
 }
