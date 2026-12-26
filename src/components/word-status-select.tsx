@@ -27,6 +27,7 @@ export function WordStatusSelect({ word, onChanged }: WordStatusSelectProps) {
     const result = await updateWord(word.id, {
       term: word.term,
       translation: word.translation,
+      pronunciation: word.pronunciation,
       exampleSentence: word.exampleSentence,
       status,
       tags: word.tags,
